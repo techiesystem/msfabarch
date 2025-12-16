@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft Fabric Architect: Scenario-Based Performance Tasks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #005a9e 0%, #0078d4 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 88, 212, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .header-content .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            max-width: 900px;
+        }
+
+        .header-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-pattern {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 100%;
+            opacity: 0.08;
+            z-index: 1;
+        }
+
+        .header-pattern svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: #ffb900;
+            color: #000;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(255, 185, 0, 0.3);
+            z-index: 3;
+        }
+
+        /* Overview Section */
+        .overview {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            color: #005a9e;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title i {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 12px;
+            color: #0078d4;
+        }
+
+        .purpose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .purpose-card {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .purpose-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .purpose-card h3 {
+            color: #005a9e;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .purpose-card.labs { border-left-color: #4CAF50; }
+        .purpose-card.exams { border-left-color: #2196F3; }
+        .purpose-card.capstone { border-left-color: #9C27B0; }
+        .purpose-card.certification { border-left-color: #FF9800; }
+
+        /* Tasks Grid */
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(650px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1400px) {
+            .tasks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .task-header {
+            background: linear-gradient(to right, #f0f7ff, #e3f2fd);
+            padding: 25px 30px;
+            border-bottom: 1px solid #d1e3f8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .task-number {
+            background: #0078d4;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .task-header h3 {
+            color: #005a9e;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .task-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .task-tag {
+            background: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #0078d4;
+            border: 1px solid #d1e3f8;
+        }
+
+        .task-content {
+            padding: 30px;
+        }
+
+        .task-section {
+            margin-bottom: 25px;
+        }
+
+        .task-section h4 {
+            color: #005a9e;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-section h4 i {
+            color: #0078d4;
+        }
+
+        .scenario-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #0078d4;
+            margin: 15px 0;
+        }
+
+        .requirements-list, .deliverables-list, .criteria-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .requirements-list li, .deliverables-list li, .criteria-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .requirements-list li:before, .deliverables-list li:before, .criteria-list li:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #0078d4;
+        }
+
+        .complexity-meter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e8f0;
+        }
+
+        .complexity-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .complexity-bars {
+            display: flex;
+            gap: 4px;
+        }
+
+        .complexity-bar {
+            width: 20px;
+            height: 8px;
+            border-radius: 4px;
+            background: #e1e8f0;
+        }
+
+        .complexity-bar.active {
+            background: #0078d4;
+        }
+
+        /* Capstone Section */
+        .capstone-section {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 3px solid #9C27B0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capstone-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #9C27B0, #E91E63);
+        }
+
+        .capstone-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .capstone-icon {
+            background: linear-gradient(135deg, #9C27B0, #E91E63);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .rubric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .rubric-item {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #9C27B0;
+        }
+
+        .rubric-item h4 {
+            color: #9C27B0;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Why Section */
+        .why-section {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .benefit-card {
+            padding: 25px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e1e8f0;
+        }
+
+        .benefit-card h4 {
+            color: #005a9e;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Implementation Section */
+        .implementation {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .implementation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .implementation-card {
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            background: linear-gradient(135deg, #f0f7ff, #e3f2fd);
+        }
+
+        .implementation-card i {
+            font-size: 3rem;
+            color: #0078d4;
+            margin-bottom: 20px;
+        }
+
+        .implementation-card h4 {
+            color: #005a9e;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Footer Actions */
+        .footer-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e1e8f0;
+        }
+
+        .action-button {
+            padding: 18px 35px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .download-btn {
+            background: linear-gradient(to right, #0078d4, #005a9e);
+            color: white;
+        }
+
+        .customize-btn {
+            background: linear-gradient(to right, #ffb900, #ff8c00);
+            color: #000;
+        }
+
+        .approve-btn {
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .tasks-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-button {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 30px 20px;
+            }
+            
+            .header-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header-content .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .status-badge {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 20px;
+                display: inline-block;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .overview, .task-content, .capstone-section, .why-section, .implementation {
+                padding: 25px;
+            }
+            
+            .task-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="status-badge">FOR REVIEW & APPROVAL</div>
+            
+            <div class="header-pattern">
+                <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,0 L400,0 L400,600 L0,600 Z" fill="white"></path>
+                    <circle cx="200" cy="150" r="100" fill="#0078d4" opacity="0.1"></circle>
+                    <rect x="100" y="300" width="200" height="100" fill="#00b294" opacity="0.1"></rect>
+                    <polygon points="200,450 300,550 100,550" fill="#ffb900" opacity="0.1"></polygon>
+                </svg>
+            </div>
+            
+            <div class="header-content">
+                <h1>Microsoft Fabric Architect</h1>
+                <p class="subtitle">Scenario-Based Performance Tasks for Enterprise Architecture Assessment</p>
+                <p>Real-world performance tasks designed to evaluate architect-level decision-making, hands-on design capability, and enterprise-scale problem-solving in Microsoft Fabric.</p>
+                
+                <div class="header-tags">
+                    <div class="tag">Hands-on Labs</div>
+                    <div class="tag">Practical Exams</div>
+                    <div class="tag">Capstone Projects</div>
+                    <div class="tag">Certification Readiness</div>
+                    <div class="tag">Role-Based Assessment</div>
+                    <div class="tag">Enterprise Scenarios</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="overview">
+            <h2 class="section-title"><i class="fas fa-bullseye"></i> Purpose & Application</h2>
+            <p>These performance tasks are designed to assess Microsoft Fabric Architects in realistic enterprise scenarios that require technical decision-making, architectural design, and business justification.</p>
+            
+            <div class="purpose-grid">
+                <div class="purpose-card labs">
+                    <h3><i class="fas fa-flask"></i> Hands-on Labs</h3>
+                    <p>Structured exercises that simulate real enterprise challenges, allowing architects to demonstrate practical skills in a controlled environment.</p>
+                </div>
+                
+                <div class="purpose-card exams">
+                    <h3><i class="fas fa-file-alt"></i> Practical Exams</h3>
+                    <p>Assessment tools for certification exams that evaluate not just knowledge, but applied problem-solving and decision-making capabilities.</p>
+                </div>
+                
+                <div class="purpose-card capstone">
+                    <h3><i class="fas fa-graduation-cap"></i> Capstone Checkpoints</h3>
+                    <p>Comprehensive projects that integrate multiple competencies, serving as milestones in architect development programs.</p>
+                </div>
+                
+                <div class="purpose-card certification">
+                    <h3><i class="fas fa-award"></i> Certification Readiness</h3>
+                    <p>Preparation exercises that mirror the complexity and depth expected in Microsoft Fabric Certified Architect certification.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title"><i class="fas fa-tasks"></i> Performance Tasks</h2>
+            <p>Eight comprehensive scenarios covering the full spectrum of Microsoft Fabric Architect responsibilities.</p>
+            
+            <div class="tasks-grid">
+                <!-- Task 1 -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-title">
+                            <div class="task-number">1</div>
+                            <h3>Lakehouse vs. Warehouse Architecture Decision</h3>
+                        </div>
+                        <div class="task-tags">
+                            <div class="task-tag">Architecture</div>
+                            <div class="task-tag">Decision-Making</div>
+                            <div class="task-tag">Cost Analysis</div>
+                        </div>
+                    </div>
+                    <div class="task-content">
+                        <div class="task-section">
+                            <h4><i class="fas fa-scroll"></i> Scenario</h4>
+                            <div class="scenario-box">
+                                A global retail enterprise is modernizing its analytics platform. They ingest:
+                                <ul class="requirements-list">
+                                    <li>Transactional sales data (near real-time)</li>
+                                    <li>Semi-structured clickstream data</li>
+                                    <li>Curated financial reporting datasets</li>
+                                </ul>
+                                Business teams require:
+                                <ul class="requirements-list">
+                                    <li>Fast exploratory analytics</li>
+                                    <li>Governed financial reporting</li>
+                                    <li>Cost predictability</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-cogs"></i> Performance Task</h4>
+                            <p>You are the Fabric Architect. You must:</p>
+                            <ul class="requirements-list">
+                                <li>Decide which workloads belong in Lakehouse vs Warehouse</li>
+                                <li>Design the logical Fabric architecture</li>
+                                <li>Document architectural trade-offs</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-file-export"></i> Deliverables</h4>
+                            <ul class="deliverables-list">
+                                <li>Architecture diagram</li>
+                                <li>Architecture Decision Record (ADR)</li>
+                                <li>Written justification (≤ 1 page)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-clipboard-check"></i> Evaluation Criteria</h4>
+                            <ul class="criteria-list">
+                                <li>Correct workload-to-platform mapping</li>
+                                <li>Justification using performance, governance, and cost</li>
+                                <li>Architectural clarity and completeness</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="complexity-meter">
+                            <div class="complexity-label">Complexity:</div>
+                            <div class="complexity-bars">
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar"></div>
+                                <div class="complexity-bar"></div>
+                                <div class="complexity-bar"></div>
+                            </div>
+                            <div style="margin-left: auto; font-size: 0.9rem; color: #666;">Estimated: 3-4 hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-title">
+                            <div class="task-number">2</div>
+                            <h3>Partitioning Strategy for Large-Scale Analytics</h3>
+                        </div>
+                        <div class="task-tags">
+                            <div class="task-tag">Performance</div>
+                            <div class="task-tag">Optimization</div>
+                            <div class="task-tag">Data Modeling</div>
+                        </div>
+                    </div>
+                    <div class="task-content">
+                        <div class="task-section">
+                            <h4><i class="fas fa-scroll"></i> Scenario</h4>
+                            <div class="scenario-box">
+                                A telecom provider stores 10+ years of call detail records (CDRs) with billions of rows.
+                                Queries frequently filter by:
+                                <ul class="requirements-list">
+                                    <li>Date range</li>
+                                    <li>Customer ID</li>
+                                    <li>Region</li>
+                                </ul>
+                                Current performance is degrading.
+                            </div>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-cogs"></i> Performance Task</h4>
+                            <p>You must:</p>
+                            <ul class="requirements-list">
+                                <li>Analyze query access patterns</li>
+                                <li>Design an optimal partitioning strategy</li>
+                                <li>Demonstrate performance improvement</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-file-export"></i> Deliverables</h4>
+                            <ul class="deliverables-list">
+                                <li>Partitioning design rationale</li>
+                                <li>Before/after query performance metrics</li>
+                                <li>Updated data model</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-clipboard-check"></i> Evaluation Criteria</h4>
+                            <ul class="criteria-list">
+                                <li>Alignment of partitions to query patterns</li>
+                                <li>Measurable performance gains</li>
+                                <li>Scalability of the strategy</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="complexity-meter">
+                            <div class="complexity-label">Complexity:</div>
+                            <div class="complexity-bars">
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar"></div>
+                                <div class="complexity-bar"></div>
+                            </div>
+                            <div style="margin-left: auto; font-size: 0.9rem; color: #666;">Estimated: 4-5 hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 3 -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-title">
+                            <div class="task-number">3</div>
+                            <h3>CU-Aware Pipeline Optimization</h3>
+                        </div>
+                        <div class="task-tags">
+                            <div class="task-tag">Cost Optimization</div>
+                            <div class="task-tag">Pipeline Design</div>
+                            <div class="task-tag">Scheduling</div>
+                        </div>
+                    </div>
+                    <div class="task-content">
+                        <div class="task-section">
+                            <h4><i class="fas fa-scroll"></i> Scenario</h4>
+                            <div class="scenario-box">
+                                A Fabric environment experiences capacity spikes during nightly pipeline runs, causing SLA breaches.
+                                <br><br>
+                                Pipelines:
+                                <ul class="requirements-list">
+                                    <li>Run concurrently</li>
+                                    <li>Share the same capacity</li>
+                                    <li>Include heavy transformations</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-cogs"></i> Performance Task</h4>
+                            <p>You must:</p>
+                            <ul class="requirements-list">
+                                <li>Analyze CU usage trends</li>
+                                <li>Redesign pipeline schedules and dependencies</li>
+                                <li>Optimize pipelines to reduce CU consumption</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-file-export"></i> Deliverables</h4>
+                            <ul class="deliverables-list">
+                                <li>Revised pipeline architecture</li>
+                                <li>Scheduling and dependency plan</li>
+                                <li>CU usage comparison report</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-clipboard-check"></i> Evaluation Criteria</h4>
+                            <ul class="criteria-list">
+                                <li>CU optimization effectiveness</li>
+                                <li>Stability of scheduling design</li>
+                                <li>Awareness of capacity trade-offs</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="complexity-meter">
+                            <div class="complexity-label">Complexity:</div>
+                            <div class="complexity-bars">
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar"></div>
+                                <div class="complexity-bar"></div>
+                            </div>
+                            <div style="margin-left: auto; font-size: 0.9rem; color: #666;">Estimated: 3-4 hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 4 -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-title">
+                            <div class="task-number">4</div>
+                            <h3>Mass Ingestion from 1000+ Databases</h3>
+                        </div>
+                        <div class="task-tags">
+                            <div class="task-tag">Scalability</div>
+                            <div class="task-tag">Integration</div>
+                            <div class="task-tag">Reliability</div>
+                        </div>
+                    </div>
+                    <div class="task-content">
+                        <div class="task-section">
+                            <h4><i class="fas fa-scroll"></i> Scenario</h4>
+                            <div class="scenario-box">
+                                A multinational enterprise acquires hundreds of subsidiaries.
+                                Each subsidiary has its own operational database.
+                                <br><br>
+                                Requirements:
+                                <ul class="requirements-list">
+                                    <li>Incremental data ingestion</li>
+                                    <li>Fault tolerance</li>
+                                    <li>Centralized monitoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-cogs"></i> Performance Task</h4>
+                            <p>You must:</p>
+                            <ul class="requirements-list">
+                                <li>Architect a scalable ingestion framework</li>
+                                <li>Handle schema variations and failures</li>
+                                <li>Define retry and recovery mechanisms</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-file-export"></i> Deliverables</h4>
+                            <ul class="deliverables-list">
+                                <li>Ingestion architecture diagram</li>
+                                <li>Incremental load strategy</li>
+                                <li>Failure handling design</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-clipboard-check"></i> Evaluation Criteria</h4>
+                            <ul class="criteria-list">
+                                <li>Scalability and repeatability</li>
+                                <li>Robust failure recovery</li>
+                                <li>Operational manageability</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="complexity-meter">
+                            <div class="complexity-label">Complexity:</div>
+                            <div class="complexity-bars">
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar"></div>
+                            </div>
+                            <div style="margin-left: auto; font-size: 0.9rem; color: #666;">Estimated: 5-6 hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 5 -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-title">
+                            <div class="task-number">5</div>
+                            <h3>Performance Bottleneck & Reliability Incident</h3>
+                        </div>
+                        <div class="task-tags">
+                            <div class="task-tag">Troubleshooting</div>
+                            <div class="task-tag">Incident Response</div>
+                            <div class="task-tag">Root Cause Analysis</div>
+                        </div>
+                    </div>
+                    <div class="task-content">
+                        <div class="task-section">
+                            <h4><i class="fas fa-scroll"></i> Scenario</h4>
+                            <div class="scenario-box">
+                                A critical executive dashboard fails during a board meeting due to slow query execution and pipeline delays.
+                            </div>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-cogs"></i> Performance Task</h4>
+                            <p>You must:</p>
+                            <ul class="requirements-list">
+                                <li>Identify likely root causes</li>
+                                <li>Propose immediate remediation</li>
+                                <li>Design long-term reliability improvements</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-file-export"></i> Deliverables</h4>
+                            <ul class="deliverables-list">
+                                <li>Root Cause Analysis (RCA)</li>
+                                <li>Remediation plan</li>
+                                <li>Reliability enhancement proposal</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-clipboard-check"></i> Evaluation Criteria</h4>
+                            <ul class="criteria-list">
+                                <li>Accuracy of diagnosis</li>
+                                <li>Practicality of remediation</li>
+                                <li>Preventive design thinking</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="complexity-meter">
+                            <div class="complexity-label">Complexity:</div>
+                            <div class="complexity-bars">
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar"></div>
+                                <div class="complexity-bar"></div>
+                            </div>
+                            <div style="margin-left: auto; font-size: 0.9rem; color: #666;">Estimated: 3-4 hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 6 -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-title">
+                            <div class="task-number">6</div>
+                            <h3>Capacity Planning for Global Deployment</h3>
+                        </div>
+                        <div class="task-tags">
+                            <div class="task-tag">Capacity Planning</div>
+                            <div class="task-tag">Cost Management</div>
+                            <div class="task-tag">Strategy</div>
+                        </div>
+                    </div>
+                    <div class="task-content">
+                        <div class="task-section">
+                            <h4><i class="fas fa-scroll"></i> Scenario</h4>
+                            <div class="scenario-box">
+                                A company plans to roll out Fabric across 3 regions with projected 40% data growth year-over-year.
+                                <br><br>
+                                Constraints:
+                                <ul class="requirements-list">
+                                    <li>Fixed annual budget</li>
+                                    <li>Mixed batch and interactive workloads</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-cogs"></i> Performance Task</h4>
+                            <p>You must:</p>
+                            <ul class="requirements-list">
+                                <li>Forecast CU requirements</li>
+                                <li>Design a phased capacity plan</li>
+                                <li>Balance cost and performance</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-file-export"></i> Deliverables</h4>
+                            <ul class="deliverables-list">
+                                <li>Capacity planning model</li>
+                                <li>Cost-performance trade-off analysis</li>
+                                <li>Executive-ready recommendation</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-clipboard-check"></i> Evaluation Criteria</h4>
+                            <ul class="criteria-list">
+                                <li>Accuracy of capacity estimation</li>
+                                <li>Cost optimization strategy</li>
+                                <li>Stakeholder communication clarity</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="complexity-meter">
+                            <div class="complexity-label">Complexity:</div>
+                            <div class="complexity-bars">
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar"></div>
+                            </div>
+                            <div style="margin-left: auto; font-size: 0.9rem; color: #666;">Estimated: 4-5 hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 7 -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-title">
+                            <div class="task-number">7</div>
+                            <h3>Technical Leadership & Design Governance</h3>
+                        </div>
+                        <div class="task-tags">
+                            <div class="task-tag">Leadership</div>
+                            <div class="task-tag">Governance</div>
+                            <div class="task-tag">Standards</div>
+                        </div>
+                    </div>
+                    <div class="task-content">
+                        <div class="task-section">
+                            <h4><i class="fas fa-scroll"></i> Scenario</h4>
+                            <div class="scenario-box">
+                                Multiple data engineering teams are delivering Fabric pipelines inconsistently, leading to quality and maintainability issues.
+                            </div>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-cogs"></i> Performance Task</h4>
+                            <p>You must:</p>
+                            <ul class="requirements-list">
+                                <li>Review sample team designs</li>
+                                <li>Identify risks and gaps</li>
+                                <li>Define governance standards</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-file-export"></i> Deliverables</h4>
+                            <ul class="deliverables-list">
+                                <li>Design review findings</li>
+                                <li>Architecture standards checklist</li>
+                                <li>Team enablement plan</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-clipboard-check"></i> Evaluation Criteria</h4>
+                            <ul class="criteria-list">
+                                <li>Depth of design critique</li>
+                                <li>Practical governance framework</li>
+                                <li>Leadership perspective</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="complexity-meter">
+                            <div class="complexity-label">Complexity:</div>
+                            <div class="complexity-bars">
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar"></div>
+                            </div>
+                            <div style="margin-left: auto; font-size: 0.9rem; color: #666;">Estimated: 3-4 hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 8 -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-title">
+                            <div class="task-number">8</div>
+                            <h3>Customer Architecture Defense (Role Play)</h3>
+                        </div>
+                        <div class="task-tags">
+                            <div class="task-tag">Communication</div>
+                            <div class="task-tag">Stakeholder Management</div>
+                            <div class="task-tag">Business Alignment</div>
+                        </div>
+                    </div>
+                    <div class="task-content">
+                        <div class="task-section">
+                            <h4><i class="fas fa-scroll"></i> Scenario</h4>
+                            <div class="scenario-box">
+                                A customer questions:
+                                <ul class="requirements-list">
+                                    <li>Why Lakehouse was chosen over Warehouse</li>
+                                    <li>Whether Fabric can scale globally</li>
+                                    <li>How costs will be controlled</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-cogs"></i> Performance Task</h4>
+                            <p>You must:</p>
+                            <ul class="requirements-list">
+                                <li>Lead a customer architecture walkthrough</li>
+                                <li>Defend design decisions</li>
+                                <li>Address concerns with data-driven reasoning</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-file-export"></i> Deliverables</h4>
+                            <ul class="deliverables-list">
+                                <li>Presentation deck</li>
+                                <li>Verbal defense (live or recorded)</li>
+                                <li>Executive summary</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="task-section">
+                            <h4><i class="fas fa-clipboard-check"></i> Evaluation Criteria</h4>
+                            <ul class="criteria-list">
+                                <li>Confidence and clarity</li>
+                                <li>Technical depth translated to business value</li>
+                                <li>Handling of objections</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="complexity-meter">
+                            <div class="complexity-label">Complexity:</div>
+                            <div class="complexity-bars">
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar active"></div>
+                                <div class="complexity-bar"></div>
+                            </div>
+                            <div style="margin-left: auto; font-size: 0.9rem; color: #666;">Estimated: 2-3 hours</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="capstone-section">
+            <div class="capstone-header">
+                <div class="capstone-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div>
+                    <h2 class="section-title">Capstone Performance Task</h2>
+                    <p style="font-size: 1.2rem; color: #666;">Enterprise Fabric Architecture Defense</p>
+                </div>
+            </div>
+            
+            <div class="task-section">
+                <h4><i class="fas fa-scroll"></i> Scenario</h4>
+                <div class="scenario-box">
+                    You are leading the global Fabric architecture for a Fortune 500 company.
+                </div>
+            </div>
+            
+            <div class="task-section">
+                <h4><i class="fas fa-cogs"></i> Performance Task</h4>
+                <p>Design and defend a complete Fabric solution covering:</p>
+                <ul class="requirements-list">
+                    <li>Lakehouse/Warehouse decisions</li>
+                    <li>Partitioning and modeling</li>
+                    <li>Pipelines and CU optimization</li>
+                    <li>Mass ingestion</li>
+                    <li>Global deployment and governance</li>
+                </ul>
+            </div>
+            
+            <div class="task-section">
+                <h4><i class="fas fa-clipboard-check"></i> Evaluation Rubric (High-Level)</h4>
+                <div class="rubric-grid">
+                    <div class="rubric-item">
+                        <h4><i class="fas fa-archway"></i> Architectural Soundness</h4>
+                        <p>Coherence, completeness, and alignment with Microsoft Fabric best practices and enterprise requirements.</p>
+                    </div>
+                    <div class="rubric-item">
+                        <h4><i class="fas fa-tachometer-alt"></i> Performance & Scalability</h4>
+                        <p>Design supports current and future scale, with optimized performance for all workloads.</p>
+                    </div>
+                    <div class="rubric-item">
+                        <h4><i class="fas fa-chart-line"></i> Cost Efficiency</h4>
+                        <p>Balances performance with cost, demonstrates understanding of CU optimization and capacity planning.</p>
+                    </div>
+                    <div class="rubric-item">
+                        <h4><i class="fas fa-shield-alt"></i> Reliability</h4>
+                        <p>Includes fault tolerance, disaster recovery, monitoring, and operational excellence.</p>
+                    </div>
+                    <div class="rubric-item">
+                        <h4><i class="fas fa-comments"></i> Communication & Justification</h4>
+                        <p>Clear articulation of design decisions, business value, and stakeholder considerations.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="complexity-meter">
+                <div class="complexity-label">Complexity:</div>
+                <div class="complexity-bars">
+                    <div class="complexity-bar active"></div>
+                    <div class="complexity-bar active"></div>
+                    <div class="complexity-bar active"></div>
+                    <div class="complexity-bar active"></div>
+                    <div class="complexity-bar active"></div>
+                </div>
+                <div style="margin-left: auto; font-size: 0.9rem; color: #666;">Estimated: 8-10 hours</div>
+            </div>
+        </section>
+
+        <section class="why-section">
+            <h2 class="section-title"><i class="fas fa-check-circle"></i> Why These Tasks Work</h2>
+            <p>These performance tasks have been designed based on enterprise architect success criteria and real-world challenges.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h4><i class="fas fa-building"></i> Mirror Real Architect Responsibilities</h4>
+                    <p>Each task represents actual challenges faced by Microsoft Fabric Architects in enterprise environments, going beyond tool proficiency to assess strategic thinking and decision-making.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h4><i class="fas fa-brain"></i> Assess Thinking, Not Tool Clicks</h4>
+                    <p>Focus on architectural reasoning, trade-off analysis, and business justification rather than rote memorization of features or button locations.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h4><i class="fas fa-chart-line"></i> Map to Enterprise Success Criteria</h4>
+                    <p>Evaluation criteria align with what enterprises actually measure: performance, cost, reliability, scalability, and stakeholder satisfaction.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h4><i class="fas fa-users"></i> Multi-Use Assessment Framework</h4>
+                    <p>Suitable for certification exams, hiring assessments, internal promotions, team capability evaluation, and professional development.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="implementation">
+            <h2 class="section-title"><i class="fas fa-rocket"></i> Implementation & Delivery</h2>
+            <p>Comprehensive materials and support for implementing these performance tasks across different use cases.</p>
+            
+            <div class="implementation-grid">
+                <div class="implementation-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <h4>Full Task Briefs</h4>
+                    <p>Detailed documentation for each task including evaluation rubrics, sample solutions, and facilitator guides.</p>
+                </div>
+                
+                <div class="implementation-card">
+                    <i class="fas fa-video"></i>
+                    <h4>Assessment Recordings</h4>
+                    <p>Video examples of candidate performances at different competency levels for calibration and training.</p>
+                </div>
+                
+                <div class="implementation-card">
+                    <i class="fas fa-tools"></i>
+                    <h4>Evaluation Tools</h4>
+                    <p>Digital scorecards, automated checklists, and reporting templates for consistent assessment.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-actions">
+            <button class="action-button download-btn" id="downloadBtn">
+                <i class="fas fa-download"></i> Download Full Package
+            </button>
+            
+            <button class="action-button customize-btn" id="customizeBtn">
+                <i class="fas fa-edit"></i> Request Customization
+            </button>
+            
+            <button class="action-button approve-btn" id="approveBtn">
+                <i class="fas fa-check-double"></i> Approve for Implementation
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Download Button
+            document.getElementById('downloadBtn').addEventListener('click', function() {
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.8);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 1000;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="background: white; padding: 40px; border-radius: 16px; max-width: 600px; width: 90%;">
+                        <h2 style="color: #005a9e; margin-bottom: 25px; font-size: 1.8rem;">Download Materials</h2>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                            <div style="padding: 25px; border: 2px solid #e1e8f0; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s;" onclick="downloadItem('complete')">
+                                <i class="fas fa-box" style="font-size: 2.5rem; color: #0078d4; margin-bottom: 15px;"></i>
+                                <h4 style="color: #005a9e; margin-bottom: 10px;">Complete Package</h4>
+                                <p style="font-size: 0.9rem; color: #666;">All tasks + evaluation tools</p>
+                            </div>
+                            <div style="padding: 25px; border: 2px solid #e1e8f0; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s;" onclick="downloadItem('tasks-only')">
+                                <i class="fas fa-file-alt" style="font-size: 2.5rem; color: #4CAF50; margin-bottom: 15px;"></i>
+                                <h4 style="color: #005a9e; margin-bottom: 10px;">Task Briefs Only</h4>
+                                <p style="font-size: 0.9rem; color: #666;">Detailed task descriptions</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <button id="printAll" style="padding: 12px 25px; background: #607D8B; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                                <i class="fas fa-print"></i> Print Summary
+                            </button>
+                            <button id="closeModal" style="padding: 12px 25px; background: #0078d4; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Close</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                window.downloadItem = function(type) {
+                    if (type === 'complete') {
+                        alert('Complete package download started. Includes all 8 task briefs, evaluation rubrics, sample solutions, and facilitator guides.');
+                    } else {
+                        alert('Task briefs download started. Includes detailed descriptions for all 8 performance tasks.');
+                    }
+                };
+                
+                document.getElementById('printAll').addEventListener('click', function() {
+                    window.print();
+                });
+                
+                document.getElementById('closeModal').addEventListener('click', function() {
+                    document.body.removeChild(modal);
+                });
+                
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        document.body.removeChild(modal);
+                    }
+                });
+            });
+            
+            // Customize Button
+            document.getElementById('customizeBtn').addEventListener('click', function() {
+                const orgName = prompt('Enter your organization name for customization:');
+                if (orgName) {
+                    const useCases = prompt('Select primary use cases (comma-separated):\n1. Certification\n2. Hiring\n3. Training\n4. Assessment\n5. All');
+                    
+                    alert(`Customization request submitted for ${orgName}.\nUse cases: ${useCases}\n\nOur team will contact you within 24 hours with customized options.`);
+                    
+                    // Update header to show customization request
+                    const badge = document.querySelector('.status-badge');
+                    badge.textContent = 'CUSTOMIZATION REQUESTED';
+                    badge.style.background = 'linear-gradient(to right, #ffb900, #ff8c00)';
+                }
+            });
+            
+            // Approve Button
+            document.getElementById('approveBtn').addEventListener('click', function() {
+                if (confirm('Approve these performance tasks for implementation across the organization?')) {
+                    alert('Performance tasks approved! Implementation team has been notified and materials are now available for deployment.');
+                    
+                    const badge = document.querySelector('.status-badge');
+                    badge.textContent = 'APPROVED';
+                    badge.style.background = 'linear-gradient(to right, #4CAF50, #2E7D32)';
+                    
+                    // Update button state
+                    const approveBtn = document.getElementById('approveBtn');
+                    approveBtn.innerHTML = '<i class="fas fa-check-double"></i> Approved & Deployed';
+                    approveBtn.style.background = 'linear-gradient(to right, #2E7D32, #1B5E20)';
+                    approveBtn.disabled = true;
+                    
+                    // Show success message
+                    const successMsg = document.createElement('div');
+                    successMsg.innerHTML = `
+                        <div style="background: linear-gradient(to right, #4CAF50, #2E7D32); color: white; padding: 20px; border-radius: 12px; margin-top: 30px; text-align: center;">
+                            <h3 style="margin-bottom: 10px;"><i class="fas fa-check-circle"></i> Performance Tasks Approved</h3>
+                            <p>The scenario-based performance tasks have been approved for implementation. Deployment timeline: 2-4 weeks.</p>
+                        </div>
+                    `;
+                    document.querySelector('.footer-actions').parentNode.insertBefore(successMsg, document.querySelector('.footer-actions'));
+                }
+            });
+            
+            // Add hover effects to task cards
+            const taskCards = document.querySelectorAll('.task-card');
+            taskCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const header = this.querySelector('.task-header');
+                    header.style.background = 'linear-gradient(to right, #d4e7ff, #c7e0ff)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const header = this.querySelector('.task-header');
+                    header.style.background = 'linear-gradient(to right, #f0f7ff, #e3f2fd)';
+                });
+            });
+            
+            // Add complexity meter interactivity
+            const complexityBars = document.querySelectorAll('.complexity-bar');
+            complexityBars.forEach(bar => {
+                bar.addEventListener('click', function() {
+                    const bars = this.parentElement.querySelectorAll('.complexity-bar');
+                    const index = Array.from(bars).indexOf(this);
+                    
+                    bars.forEach((b, i) => {
+                        if (i <= index) {
+                            b.classList.add('active');
+                            b.style.background = '#0078d4';
+                        } else {
+                            b.classList.remove('active');
+                            b.style.background = '#e1e8f0';
+                        }
+                    });
+                });
+            });
+            
+            // Print styles
+            const style = document.createElement('style');
+            style.textContent = `
+                @media print {
+                    body {
+                        background: white !important;
+                        color: black !important;
+                    }
+                    
+                    header, .overview, .task-card, .capstone-section, .why-section, .implementation, .footer-actions {
+                        break-inside: avoid;
+                        page-break-inside: avoid;
+                    }
+                    
+                    .action-button, .status-badge {
+                        display: none !important;
+                    }
+                    
+                    .task-card {
+                        box-shadow: none !important;
+                        border: 1px solid #ddd !important;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
